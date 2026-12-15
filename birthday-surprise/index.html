@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#24142f">
+<title>Birthday Surprise ✨</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Itim&family=Prompt:wght@300;400;500;600&display=swap');
+:root{--pink:#ffb9d7;--rose:#ff78b6;--lav:#c6a8ff;--ink:#25152f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font-family:'Prompt',sans-serif;background:radial-gradient(ellipse at 15% 10%,#633e77 0,transparent 38%),radial-gradient(ellipse at 85% 75%,#66375e 0,transparent 40%),linear-gradient(145deg,#180f27,#30203e 55%,#21132e);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 70% 20%,#ffd9ed 50%,transparent 60%),radial-gradient(2px 2px at 80% 70%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 30% 80%,#fff 50%,transparent 60%);background-size:240px 210px}
+main{width:min(920px,94vw);margin:auto;padding:34px 0 60px;text-align:center;position:relative;z-index:1}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:#f8cce2;font-size:.72rem}
+h1{font-family:'Itim',cursive;font-weight:400;font-size:clamp(2.8rem,8vw,5.8rem);line-height:1.05;margin:12px 0 8px;text-shadow:0 0 30px #ff83c688}
+h1 span{color:#ffc1df}
+.subtitle{color:#ead9f0;font-weight:300;margin:0 auto 24px;max-width:560px}
+.panel{background:#ffffff0d;border:1px solid #ffffff24;border-radius:28px;padding:clamp(16px,4vw,30px);backdrop-filter:blur(14px);box-shadow:0 22px 80px #09051255}
+.stage{position:relative;min-height:360px;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 80%,#9b5a88 0,#482b59 48%,#21152f 100%);display:grid;place-items:center}
+#camera{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:.22;filter:saturate(.8) blur(1px);display:none}
+.stage:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#1d122d99,transparent 65%);pointer-events:none}
+.cake-wrap{position:relative;z-index:2;padding:36px 10px 24px;transition:transform .5s}
+.cake-wrap.blowout{transform:scale(.92);filter:brightness(1.15)}
+.candles{height:75px;display:flex;justify-content:center;gap:24px;align-items:flex-end;position:relative;z-index:2;margin-bottom:-2px}
+.candle{width:12px;height:66px;border-radius:5px 5px 2px 2px;background:repeating-linear-gradient(135deg,#fff 0 7px,#ff83bd 7px 13px);position:relative;box-shadow:0 0 9px #fff5}
+.flame{position:absolute;width:17px;height:27px;left:50%;top:-27px;transform:translateX(-50%);border-radius:70% 30% 65% 35%;background:radial-gradient(ellipse at 50% 70%,#fff9b7 0 18%,#ffd15e 38%,#ff8c38 70%,transparent 72%);filter:drop-shadow(0 0 9px #ffbf58);animation:flicker .16s infinite alternate;transform-origin:50% 100%}
+@keyframes flicker{from{rotate:-5deg;scale:.94 1.04}to{rotate:5deg;scale:1.06 .94}}
+.cake{width:min(330px,72vw);height:150px;position:relative;border-radius:48% 48% 18px 18px/25% 25% 12px 12px;background:linear-gradient(180deg,#ffe5f1 0 17%,#ff9ec8 18% 24%,#f8b6d2 25% 100%);box-shadow:inset 0 -15px 0 #e88db7,0 18px 35px #120a2055}
+.cake:before{content:"";position:absolute;left:0;right:0;top:22px;height:23px;border-radius:50%;background:#fff0f7;box-shadow:0 8px 0 #ef9ec2}
+.cake:after{content:"";position:absolute;left:12%;right:12%;top:60px;height:12px;border-radius:50%;background:#ffe3f0;opacity:.8}
+.berries{position:absolute;z-index:2;top:6px;left:0;right:0;display:flex;justify-content:space-evenly;font-size:25px}
+.plate{width:min(390px,82vw);height:22px;margin:-2px auto 0;border-radius:50%;background:linear-gradient(#fff0f7,#dca9cf);box-shadow:0 8px 15px #10091c77}
+.prompt{position:relative;z-index:3;margin:22px 0 0;color:#ffe1f0;font-size:.95rem}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0 8px}
+button{font:500  .95rem 'Prompt',sans-serif;border:0;border-radius:999px;padding:13px 22px;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.primary{background:linear-gradient(100deg,#ff9fc9,#c7a4ff);color:#321b3d;box-shadow:0 8px 24px #d78fca44}
+.secondary{background:#ffffff14;color:#fff;border:1px solid #ffffff38}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.status{min-height:26px;color:#f3d8eb;font-size:.84rem;margin-top:10px}
+.hint{font-size:.75rem;color:#cbb8d5;line-height:1.7;max-width:640px;margin:14px auto 0}
+.message{display:none;position:relative;z-index:4;margin:24px auto 0;padding:24px 20px;max-width:650px;border-radius:22px;background:linear-gradient(135deg,#fff0f7,#f0e5ff);color:#553456;box-shadow:0 15px 50px #0b061755;animation:rise .8s both}
+.message.show{display:block}
+.message h2{font:2.5rem 'Itim',cursive;color:#b34f88;margin:0 0 8px}
+.message p{line-height:1.9;margin:6px 0}
+@keyframes rise{from{opacity:0;transform:translateY(25px) scale(.96)}to{opacity:1;transform:none}}
+#effects{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
+.particle{position:absolute;top:-30px;animation:fall var(--dur) linear forwards;opacity:.95}
+@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(720deg);opacity:.1}}
+footer{color:#bdaacb;font-size:.72rem;margin-top:22px}
+.small{font-size:.75rem;color:#d6c4df}
+@media(max-width:520px){.stage{min-height:330px}.cake{height:125px}.candle{height:58px}.candles{height:66px}.panel{border-radius:22px}}
+</style>
+</head>
+<body>
+<div id="effects"></div>
+<main>
+  <div class="eyebrow">A little magic just for you</div>
+  <h1>Happy Birthday <span>♡</span></h1>
+  <p class="subtitle">วันนี้เป็นวันพิเศษของคุณ ขอให้มีรอยยิ้มเยอะ ๆ นะ<br>พร้อมรับเซอร์ไพรส์เล็ก ๆ หรือยัง?</p>
+  <section class="panel">
+    <div class="stage" id="stage">
+      <video id="camera" autoplay playsinline muted></video>
+      <div class="cake-wrap" id="cakeWrap">
+        <div class="candles" id="candles">
+          <div class="candle"><i class="flame"></i></div>
+          <div class="candle"><i class="flame"></i></div>
+          <div class="candle"><i class="flame"></i></div>
+        </div>
+        <div class="cake"><div class="berries">🍓　🌸　🍓</div></div>
+        <div class="plate"></div>
+      </div>
+      <div class="prompt" id="prompt">หลับตาอธิษฐาน แล้วเป่าเทียนได้เลย ✨</div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="startBtn">เปิดกล้องและเริ่มเซอร์ไพรส์ ✨</button>
+      <button class="secondary" id="musicBtn">♫ เปิดเพลงวันเกิด</button>
+      <button class="secondary" id="manualBtn" disabled>เป่าเทียนเลย 🕯️</button>
+    </div>
+    <div class="status" id="status">กดปุ่มเริ่มเพื่ออนุญาตกล้องและไมโครโฟน</div>
+    <p class="hint">กล้องและไมโครโฟนใช้บนอุปกรณ์นี้เท่านั้น ไม่มีการบันทึกหรือส่งภาพ/เสียงไปที่ไหน<br>การเปิดกล้องต้องเข้าเว็บผ่าน HTTPS หรือ localhost</p>
+    <div class="message" id="message">
+      <h2>Make a wish! 💗</h2>
+      <p>มีความสุขมากๆ น้าพั้น 💗<br>คิดอะไรก็ขอให้สมหวังนะค้าบ</p>
+      <p><strong>Happy birthday นะค้าบพั้น 🎂✨</strong></p>
+      <p class="small">จากฟิล์ม ♡</p>
+    </div>
+  </section>
+  <footer>Made with love, just for your special day ♡</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let stream=null, audioCtx=null, analyser=null, micSource=null, detectTimer=null, musicNodes=[], musicPlaying=false, blown=false;
+const status=$('status'), startBtn=$('startBtn'), manualBtn=$('manualBtn'), musicBtn=$('musicBtn');
+async function startExperience(){
+  startBtn.disabled=true; status.textContent='กำลังขออนุญาตเปิดกล้องและไมโครโฟน…';
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    $('camera').srcObject=stream; $('camera').style.display='block';
+    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    await audioCtx.resume();
+    analyser=audioCtx.createAnalyser(); analyser.fftSize=2048; analyser.smoothingTimeConstant=.25;
+    micSource=audioCtx.createMediaStreamSource(stream); micSource.connect(analyser);
+    manualBtn.disabled=false; status.textContent='พร้อมแล้ว! ลองเป่าเทียนใกล้ไมโครโฟนได้เลย 💨';
+    $('prompt').textContent='พร้อมแล้ว… เป่าเทียนเบา ๆ ได้เลย 💗';
+    detectBlow();
+    playBirthdayTune();
+  }catch(err){
+    status.textContent=err.name==='NotAllowedError'?'ยังไม่ได้รับอนุญาตกล้อง/ไมค์ — กดอนุญาตในเบราว์เซอร์ หรือใช้ปุ่มเป่าเทียนเมื่อเริ่มได้':'เปิดกล้อง/ไมค์ไม่สำเร็จ: '+err.message;
+    startBtn.disabled=false;
+  }
+}
+function detectBlow(){
+  const data=new Uint8Array(analyser.fftSize); let hits=0; let last=0;
+  const check=()=>{
+    if(blown||!analyser)return;
+    analyser.getByteTimeDomainData(data);
+    let sum=0; for(let i=0;i<data.length;i++){const v=(data[i]-128)/128;sum+=v*v}
+    const rms=Math.sqrt(sum/data.length);
+    const now=performance.now();
+    // Sustained loud broadband sound; threshold is intentionally adjustable by the manual button.
+    if(rms>.085){if(now-last>700)hits=0;hits++;last=now;if(hits>=3){blowOut();return}}
+    else if(now-last>250)hits=0;
+    detectTimer=requestAnimationFrame(check);
+  }; check();
+}
+function blowOut(){
+  if(blown)return; blown=true;
+  $('cakeWrap').classList.add('blowout');
+  document.querySelectorAll('.flame').forEach(f=>f.style.display='none');
+  $('prompt').textContent='เย้! ขอให้คำอธิษฐานเป็นจริงนะ 💖';
+  status.textContent='สุขสันต์วันเกิด! 🎉';
+  manualBtn.disabled=true; startBtn.disabled=true;
+  $('message').classList.add('show'); burst();
+  if(!musicPlaying)playBirthdayTune();
+}
+function burst(){
+  const box=$('effects'), symbols=['💗','✨','🌸','🎊','💕','⭐','🎀'];
+  for(let i=0;i<100;i++){
+    const p=document.createElement('span');p.className='particle';p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    p.style.left=Math.random()*100+'vw';p.style.setProperty('--dur',(3+Math.random()*4)+'s');p.style.setProperty('--drift',(Math.random()*240-120)+'px');
+    p.style.fontSize=(14+Math.random()*20)+'px';p.style.animationDelay=(Math.random()*.9)+'s';box.appendChild(p);setTimeout(()=>p.remove(),8000);
+  }
+}
+function playBirthdayTune(){
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    audioCtx.resume(); musicPlaying=true; musicBtn.textContent='♫ กำลังเล่นเพลงวันเกิด';
+    const notes=[392,392,440,392,523,494,392,392,440,392,587,523,392,392,784,659,523,494,440,698,698,659,523,587,523];
+    let t=audioCtx.currentTime+.08;
+    notes.forEach((freq,i)=>{
+      const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+      osc.type='sine';osc.frequency.value=freq;
+      const dur=i===notes.length-1?.55:.28;
+      gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.10,t+.025);gain.gain.exponentialRampToValueAtTime(.0001,t+dur);
+      osc.connect(gain);gain.connect(audioCtx.destination);osc.start(t);osc.stop(t+dur+.03);
+      t+=dur+.055;
+    });
+    setTimeout(()=>{musicPlaying=false;musicBtn.textContent='♫ เล่นเพลงวันเกิดอีกครั้ง'},Math.max(1000,(t-audioCtx.currentTime)*1000));
+  }catch(e){status.textContent='เบราว์เซอร์ไม่รองรับเสียงเพลงนี้'}
+}
+startBtn.addEventListener('click',startExperience);
+manualBtn.addEventListener('click',blowOut);
+musicBtn.addEventListener('click',playBirthdayTune);
+window.addEventListener('beforeunload',()=>{if(stream)stream.getTracks().forEach(t=>t.stop());if(detectTimer)cancelAnimationFrame(detectTimer)});
+</script>
+</body>
+</html>
